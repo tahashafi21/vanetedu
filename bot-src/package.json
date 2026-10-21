@@ -1,0 +1,25 @@
+{
+  "name": "vanet-telegram-anon-bot",
+  "version": "1.0.0",
+  "description": "Ultra low-resource anonymous Telegram bot with multi-admin support for Vanet Educational Group (@vanetedu)",
+  "main": "bot.js",
+  "type": "module",
+  "scripts": {
+    "start": "node bot.js",
+    "dev": "node --watch bot.js",
+    "pm2": "pm2 start ecosystem.config.cjs"
+  },
+  "keywords": [
+    "telegram-bot",
+    "anonymous-chat",
+    "vanetedu",
+    "multi-admin",
+    "low-resource"
+  ],
+  "author": "Vanet Educational Group",
+  "license": "MIT",
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "node-telegram-bot-api": "^0.66.0"
+  }
+}

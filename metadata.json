@@ -1,0 +1,6 @@
+{
+  "name": "ربات تلگرام پیام ناشناس گروه آموزشی وانت",
+  "description": "سیستم ربات تلگرام پیام ناشناس فوق‌العاده کم‌مصرف بر پایه Node.js با قابلیت چند ادمین، جوین اجباری vanetedu، ضد اسپم و شبیه‌ساز زنده",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
