@@ -9,7 +9,7 @@ interface BroadcastCenterProps {
 
 export const BroadcastCenter: React.FC<BroadcastCenterProps> = ({ config, totalUsersCount }) => {
   const [broadcastText, setBroadcastText] = useState(
-    'سلام به همه همراهان و دانشجویان عزیز نورست | NEVEREST! 🚗🎉\n' +
+    'سلام به همه همراهان و دانشجویان عزیز نورست | NEVEREST! ✨🎉\n' +
     'ثبت‌نام دوره جدید با تخفیف ویژه دانشجویی آغاز شد.\n' +
     'برای دریافت سرفصل‌ها و مشاوره رایگان می‌توانید همینجا پیام ناشناس بفرستید یا وارد کانال @vanetedu شوید.'
   );
