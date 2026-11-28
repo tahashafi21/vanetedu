@@ -177,7 +177,7 @@ export const TelegramSimulator: React.FC<TelegramSimulatorProps> = ({
           <div className="bg-slate-950 px-4 py-3 border-b border-slate-800 flex items-center justify-between">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-blue-500 to-blue-600 flex items-center justify-center font-bold text-slate-950 text-sm shadow">
-                🚗
+                ✦
               </div>
               <div>
                 <div className="flex items-center gap-1.5">
@@ -210,7 +210,7 @@ export const TelegramSimulator: React.FC<TelegramSimulatorProps> = ({
             {/* Bot Welcome Banner */}
             <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-3.5 text-xs text-slate-300 space-y-2 max-w-[90%] shadow-md">
               <div className="flex items-center gap-2 font-bold text-blue-400">
-                <span>🚗</span>
+                <span>✦</span>
                 <span>نورست | NEVEREST (@vanetedu)</span>
               </div>
               <p className="leading-relaxed whitespace-pre-line text-[12px]">
@@ -285,7 +285,7 @@ export const TelegramSimulator: React.FC<TelegramSimulatorProps> = ({
                     <div key={reply.id} className="flex justify-end">
                       <div className="max-w-[85%] bg-slate-800 border border-slate-700 text-slate-100 rounded-2xl rounded-tl-sm px-3.5 py-2.5 shadow-md text-xs space-y-1.5">
                         <div className="flex items-center gap-1.5 text-emerald-400 font-bold text-[11px] pb-1 border-b border-slate-700">
-                          <span>🚗</span>
+                          <span>✦</span>
                           <span>پاسخ تیم پشتیبانی نورست</span>
                         </div>
                         <p className="text-[13px] leading-relaxed break-words whitespace-pre-line text-slate-100">
