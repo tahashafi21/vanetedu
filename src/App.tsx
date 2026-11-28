@@ -98,7 +98,7 @@ export default function App() {
   const adminIdsString = admins.map((a) => a.id).join(',');
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col font-sans selection:bg-amber-500 selection:text-slate-950">
+    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col font-sans selection:bg-blue-500 selection:text-slate-950">
       {/* Top Header Navbar */}
       <Navbar
         activeTab={activeTab}
@@ -147,13 +147,13 @@ export default function App() {
       <footer className="border-t border-slate-900 bg-slate-950/80 py-6 text-xs text-slate-500">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-2">
-            <span className="font-bold text-slate-300">گروه آموزشی وانت</span>
+            <span className="font-bold text-slate-300">نورست | NEVEREST</span>
             <span>•</span>
             <a
               href="https://t.me/vanetedu"
               target="_blank"
               rel="noreferrer"
-              className="text-amber-400 hover:underline flex items-center gap-1"
+              className="text-blue-400 hover:underline flex items-center gap-1"
             >
               <span>کانال تلگرام: @vanetedu</span>
               <ExternalLink className="w-3 h-3" />
