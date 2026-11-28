@@ -1,6 +1,6 @@
 /**
  * =========================================================================
- * ربات پیام ناشناس پیشرفته و فوق‌العاده کم‌مصرف گروه آموزشی وانت (Vanet)
+ * ربات پیام ناشناس پیشرفته و فوق‌العاده کم‌مصرف نورست | NEVEREST (Neverest)
  * توسعه داده شده بر پایه Node.js با پشتیبانی از چند ادمین و جوین اجباری
  * مصرف رم: کمتر از ۲۵ مگابایت | هماهنگ با سرورهای ایران و خارج
  * آدرس کانال: https://t.me/vanetedu
@@ -36,7 +36,7 @@ const CHANNEL_USERNAME = (process.env.CHANNEL_USERNAME || 'vanetedu').replace('@
 const REQUIRE_CHANNEL_JOIN = process.env.REQUIRE_CHANNEL_JOIN === 'true';
 const RATE_LIMIT_PER_MINUTE = parseInt(process.env.RATE_LIMIT_PER_MINUTE || '4', 10);
 
-console.log('🚀 در حال راه‌اندازی ربات پیام ناشناس وانت...');
+console.log('🚀 در حال راه‌اندازی ربات پیام ناشناس نورست...');
 console.log(`📌 کانال جوین اجباری: @${CHANNEL_USERNAME} (فعال: ${REQUIRE_CHANNEL_JOIN})`);
 console.log(`👥 تعداد ادمین‌های ثبت‌شده: ${ADMIN_IDS.length}`);
 
@@ -127,8 +127,8 @@ function getUserKeyboard(userId) {
   return {
     reply_markup: {
       keyboard: [
-        [{ text: '✍️ ارسال پیام ناشناس به وانت' }, { text: '🔗 دریافت لینک ناشناس من' }],
-        [{ text: '📞 پشتیبانی و راهنما' }, { text: '📢 کانال وانت (@vanetedu)' }],
+        [{ text: '✍️ ارسال پیام ناشناس به نورست' }, { text: '🔗 دریافت لینک ناشناس من' }],
+        [{ text: '📞 پشتیبانی و راهنما' }, { text: '📢 کانال نورست (@vanetedu)' }],
       ],
       resize_keyboard: true,
     },
@@ -174,11 +174,11 @@ bot.onText(/\/start(.*)/, async (msg, match) => {
   if (!isMember) {
     return bot.sendMessage(
       chatId,
-      `⚠️ سلام ${user.first_name || 'عزیز'}!\n\nبرای استفاده از امکانات ربات پیام ناشناس، لطفاً ابتدا در کانال رسمی گروه آموزشی وانت عضو شوید:\n\n👉 @${CHANNEL_USERNAME}`,
+      `⚠️ سلام ${user.first_name || 'عزیز'}!\n\nبرای استفاده از امکانات ربات پیام ناشناس، لطفاً ابتدا در کانال رسمی نورست | NEVEREST عضو شوید:\n\n👉 @${CHANNEL_USERNAME}`,
       {
         reply_markup: {
           inline_keyboard: [
-            [{ text: '📢 عضویت در کانال وانت', url: `https://t.me/${CHANNEL_USERNAME}` }],
+            [{ text: '📢 عضویت در کانال نورست', url: `https://t.me/${CHANNEL_USERNAME}` }],
             [{ text: '✅ تأیید عضویت', callback_data: 'verify_membership' }],
           ],
         },
@@ -193,7 +193,7 @@ bot.onText(/\/start(.*)/, async (msg, match) => {
       userStates.set(user.id, { mode: 'waiting_for_user_anon', targetUserId });
       return bot.sendMessage(
         chatId,
-        `💌 شما در حال ارسال پیام ناشناس به یکی از دانشجویان وانت هستید.\n\nلطفاً پیام، ویس یا تصویر خود را بنویسید و بفرستید:\n(برای انصراف /cancel را بفرستید)`,
+        `💌 شما در حال ارسال پیام ناشناس به یکی از دانشجویان نورست هستید.\n\nلطفاً پیام، ویس یا تصویر خود را بنویسید و بفرستید:\n(برای انصراف /cancel را بفرستید)`,
         { reply_markup: { force_reply: true } }
       );
     }
@@ -201,8 +201,8 @@ bot.onText(/\/start(.*)/, async (msg, match) => {
 
   const botInfo = await bot.getMe();
   const welcomeText =
-    `سلام ${user.first_name || 'دانشجوی عزیز'}! 🚗✨\n` +
-    `به ربات رسمی پیام ناشناس **گروه آموزشی وانت** خوش آمدید.\n\n` +
+    `سلام ${user.first_name || 'دانشجوی عزیز'}! ✨\n` +
+    `به ربات رسمی پیام ناشناس **نورست | NEVEREST** خوش آمدید.\n\n` +
     `از این طریق می‌توانید بدون لو رفتن هویتتان:\n` +
     `🔹 سوالات درسی و رفع اشکال را با اساتید مطرح کنید.\n` +
     `🔹 انتقادات و پیشنهادات برای بهبود دوره‌ها ارسال کنید.\n` +
@@ -232,7 +232,7 @@ bot.onText(/\/admin/, (msg) => {
   const totalReps = db.stats.totalReplies;
 
   const text =
-    `👑 **پنل مدیریت ربات پیام ناشناس وانت**\n\n` +
+    `👑 **پنل مدیریت ربات پیام ناشناس نورست**\n\n` +
     `👥 کل کاربران ربات: ${totalUsers}\n` +
     `📩 کل پیام‌های دریافتی: ${totalMsgs}\n` +
     `✉️ کل پاسخ‌های ارسالی: ${totalReps}\n` +
@@ -262,7 +262,7 @@ bot.onText(/\/bc (.+)/, async (msg, match) => {
 
   for (const uid of users) {
     try {
-      await bot.sendMessage(uid, `📢 **اطلاعیه گروه آموزشی وانت:**\n\n${broadcastText}`, {
+      await bot.sendMessage(uid, `📢 **اطلاعیه نورست | NEVEREST:**\n\n${broadcastText}`, {
         parse_mode: 'Markdown',
       });
       sentCount++;
@@ -285,7 +285,7 @@ bot.on('message', async (msg) => {
   const text = msg.text.trim();
   const userId = msg.from.id;
 
-  if (text === '✍️ ارسال پیام ناشناس به وانت') {
+  if (text === '✍️ ارسال پیام ناشناس به نورست') {
     const isMember = await checkChannelMembership(userId);
     if (!isMember) {
       return bot.sendMessage(
@@ -296,7 +296,7 @@ bot.on('message', async (msg) => {
     userStates.set(userId, { mode: 'waiting_for_admin_anon' });
     bot.sendMessage(
       msg.chat.id,
-      `✍️ لطفا پیام ناشناس خود (متن، عکس، فایل یا ویس) را برای تیم گروه آموزشی وانت ارسال کنید:\n\n(هویت شما کاملاً محرمانه خواهد ماند 🔒)\nبرای انصراف /cancel بزنید.`
+      `✍️ لطفا پیام ناشناس خود (متن، عکس، فایل یا ویس) را برای تیم نورست | NEVEREST ارسال کنید:\n\n(هویت شما کاملاً محرمانه خواهد ماند 🔒)\nبرای انصراف /cancel بزنید.`
     );
   } else if (text === '🔗 دریافت لینک ناشناس من') {
     const code = getOrCreatePersonalCode(msg.from);
@@ -326,14 +326,14 @@ bot.on('message', async (msg) => {
   } else if (text === '📞 پشتیبانی و راهنما') {
     bot.sendMessage(
       msg.chat.id,
-      `💡 **راهنمای ربات پیام ناشناس وانت:**\n\n` +
+      `💡 **راهنمای ربات پیام ناشناس نورست:**\n\n` +
       `۱. تمام پیام‌های ارسالی شما کاملاً ناشناس بوده و هیچ‌کدام از ادمین‌ها به هویت، نام کاربری یا شماره شما دسترسی ندارند.\n` +
-      `۲. تیم اساتید و پشتیبانی وانت پاسخ شما را مستقیماً از طریق همین ربات ارسال خواهند کرد.\n` +
+      `۲. تیم اساتید و پشتیبانی نورست پاسخ شما را مستقیماً از طریق همین ربات ارسال خواهند کرد.\n` +
       `۳. برای هرگونه سوال، مشاوره دوره و خدمات آموزشی در خدمتیم.\n\n` +
       `🔗 وبسایت و کانال: @${CHANNEL_USERNAME}`
     );
-  } else if (text === '📢 کانال وانت (@vanetedu)') {
-    bot.sendMessage(msg.chat.id, `📢 برای ورود به کانال آموزشی وانت روی لینک زیر کلیک کنید:\nhttps://t.me/${CHANNEL_USERNAME}`);
+  } else if (text === '📢 کانال نورست (@vanetedu)') {
+    bot.sendMessage(msg.chat.id, `📢 برای ورود به کانال آموزشی نورست روی لینک زیر کلیک کنید:\nhttps://t.me/${CHANNEL_USERNAME}`);
   }
 });
 
@@ -362,7 +362,7 @@ bot.on('message', async (msg) => {
   const anonCode = getOrCreatePersonalCode(msg.from);
   const anonMsgId = `msg_${Date.now()}_${userId}`;
 
-  // اگر پیام به ادمین‌های وانت است:
+  // اگر پیام به ادمین‌های نورست است:
   if (userState.mode === 'waiting_for_admin_anon') {
     db.stats.totalMessages++;
     db.messages[anonMsgId] = {
@@ -377,7 +377,7 @@ bot.on('message', async (msg) => {
     // ارسال تاییدیه به کاربر
     await bot.sendMessage(
       msg.chat.id,
-      `✅ پیام شما با کد رهگیری **${anonCode}** با موفقیت برای تیم پشتیبانی وانت ارسال شد.\nبه محض پاسخ‌دهی اساتید، پیام را دریافت خواهید کرد.`,
+      `✅ پیام شما با کد رهگیری **${anonCode}** با موفقیت برای تیم پشتیبانی نورست ارسال شد.\nبه محض پاسخ‌دهی اساتید، پیام را دریافت خواهید کرد.`,
       { parse_mode: 'Markdown', ...getUserKeyboard(userId) }
     );
 
@@ -491,20 +491,20 @@ bot.on('message', async (msg) => {
   }
 
   const senderId = record.senderId;
-  const replyPrefix = '📩 **پاسخ از طرف تیم پشتیبانی گروه آموزشی وانت:**\n\n';
+  const replyPrefix = '📩 **پاسخ از طرف تیم پشتیبانی نورست | NEVEREST:**\n\n';
 
   try {
     if (msg.text) {
-      await bot.sendMessage(senderId, `${replyPrefix}${msg.text}\n\n━━━━━━━━━━━━━━━\n📢 کانال وانت: @${CHANNEL_USERNAME}`, {
+      await bot.sendMessage(senderId, `${replyPrefix}${msg.text}\n\n━━━━━━━━━━━━━━━\n📢 کانال نورست: @${CHANNEL_USERNAME}`, {
         parse_mode: 'Markdown',
       });
     } else if (msg.photo) {
       await bot.sendPhoto(senderId, msg.photo[msg.photo.length - 1].file_id, {
-        caption: `${replyPrefix}${msg.caption || ''}\n\n📢 کانال وانت: @${CHANNEL_USERNAME}`,
+        caption: `${replyPrefix}${msg.caption || ''}\n\n📢 کانال نورست: @${CHANNEL_USERNAME}`,
       });
     } else if (msg.voice) {
       await bot.sendVoice(senderId, msg.voice.file_id, {
-        caption: `${replyPrefix}📢 کانال وانت: @${CHANNEL_USERNAME}`,
+        caption: `${replyPrefix}📢 کانال نورست: @${CHANNEL_USERNAME}`,
       });
     }
 
@@ -584,4 +584,4 @@ bot.on('callback_query', async (query) => {
   }
 });
 
-console.log('✅ ربات تلگرام پیام ناشناس گروه آموزشی وانت فعال شد و آماده پاسخگویی است.');
+console.log('✅ ربات تلگرام پیام ناشناس نورست | NEVEREST فعال شد و آماده پاسخگویی است.');
