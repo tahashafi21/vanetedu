@@ -32,7 +32,7 @@ export const CodeViewerAndExport: React.FC<CodeViewerProps> = ({ config, adminId
       label: 'bot.js (هسته ربات)',
       lang: 'javascript',
       content: `/**
- * ربات پیام ناشناس و پشتیبانی چند ادمین گروه آموزشی وانت (@vanetedu)
+ * ربات پیام ناشناس و پشتیبانی چند ادمین نورست | NEVEREST (@vanetedu)
  * توسعه با Node.js - فوق‌العاده کم‌مصرف (RAM < 25MB)
  */
 
@@ -58,7 +58,7 @@ const SUPERADMIN_ID = parseInt(process.env.SUPERADMIN_ID || ADMIN_IDS[0] || '0',
 const CHANNEL_USERNAME = (process.env.CHANNEL_USERNAME || '${config.channelUsername}').replace('@', '');
 const REQUIRE_CHANNEL_JOIN = process.env.REQUIRE_CHANNEL_JOIN === 'true';
 
-console.log('🚀 ربات تلگرام پیام ناشناس وانت آماده به کار شد.');
+console.log('🚀 ربات تلگرام پیام ناشناس نورست آماده به کار شد.');
 
 const DB_FILE = './database.json';
 let db = { users: {}, messages: {}, adminMap: {}, bannedUsers: [], stats: { totalMessages: 0, totalReplies: 0 } };
@@ -91,18 +91,18 @@ bot.onText(/\\/start(.*)/, async (msg, match) => {
     return bot.sendMessage(chatId, \`⚠️ برای استفاده از ربات، لطفاً ابتدا در کانال @\${CHANNEL_USERNAME} عضو شوید.\`, {
       reply_markup: {
         inline_keyboard: [
-          [{ text: '📢 عضویت در کانال وانت', url: \`https://t.me/\${CHANNEL_USERNAME}\` }],
+          [{ text: '📢 عضویت در کانال نورست', url: \`https://t.me/\${CHANNEL_USERNAME}\` }],
           [{ text: '✅ تأیید عضویت', callback_data: 'check_join' }]
         ]
       }
     });
   }
 
-  bot.sendMessage(chatId, \`سلام \${msg.from.first_name}! 🚗✨\\nبه ربات پیام ناشناس گروه آموزشی وانت خوش آمدید.\\nبرای ارسال پیام، از دکمه‌های زیر استفاده کنید:\`, {
+  bot.sendMessage(chatId, \`سلام \${msg.from.first_name}! 🚗✨\\nبه ربات پیام ناشناس نورست | NEVEREST خوش آمدید.\\nبرای ارسال پیام، از دکمه‌های زیر استفاده کنید:\`, {
     reply_markup: {
       keyboard: [
-        [{ text: '✍️ ارسال پیام ناشناس به وانت' }, { text: '🔗 دریافت لینک ناشناس من' }],
-        [{ text: '📞 پشتیبانی و راهنما' }, { text: '📢 کانال وانت (@\${CHANNEL_USERNAME})' }]
+        [{ text: '✍️ ارسال پیام ناشناس به نورست' }, { text: '🔗 دریافت لینک ناشناس من' }],
+        [{ text: '📞 پشتیبانی و راهنما' }, { text: '📢 کانال نورست (@\${CHANNEL_USERNAME})' }]
       ],
       resize_keyboard: true
     }
@@ -114,7 +114,7 @@ bot.on('message', async (msg) => {
   if (!msg.text || msg.text.startsWith('/')) return;
   const userId = msg.from.id;
 
-  if (msg.text === '✍️ ارسال پیام ناشناس به وانت') {
+  if (msg.text === '✍️ ارسال پیام ناشناس به نورست') {
     bot.sendMessage(msg.chat.id, '✍️ لطفاً پیام ناشناس خود را بنویسید و بفرستید:');
     return;
   }
@@ -126,7 +126,7 @@ bot.on('message', async (msg) => {
     db.messages[anonMsgId] = { senderId: userId, anonCode, status: 'pending' };
     saveDb();
 
-    bot.sendMessage(msg.chat.id, \`✅ پیام شما با کد رهگیری \${anonCode} به اساتید وانت تحویل داده شد.\`);
+    bot.sendMessage(msg.chat.id, \`✅ پیام شما با کد رهگیری \${anonCode} به اساتید نورست تحویل داده شد.\`);
 
     for (const admId of ADMIN_IDS) {
       try {
@@ -156,7 +156,7 @@ bot.on('message', async (msg) => {
     return bot.sendMessage(adminId, '⚠️ این پیام قبلاً پاسخ داده شده است!');
   }
 
-  await bot.sendMessage(record.senderId, \`📩 **پاسخ تیم پشتیبانی گروه آموزشی وانت:**\\n\\n\${msg.text}\\n\\n━━━━━━━━━━━━━━━\\nکانال: @\${CHANNEL_USERNAME}\`, { parse_mode: 'Markdown' });
+  await bot.sendMessage(record.senderId, \`📩 **پاسخ تیم پشتیبانی نورست | NEVEREST:**\\n\\n\${msg.text}\\n\\n━━━━━━━━━━━━━━━\\nکانال: @\${CHANNEL_USERNAME}\`, { parse_mode: 'Markdown' });
   record.status = 'answered';
   saveDb();
 
@@ -185,7 +185,7 @@ bot.on('message', async (msg) => {
     '.env.example': {
       label: '.env.example',
       lang: 'shell',
-      content: `# تنظیمات ربات تلگرام پیام ناشناس گروه آموزشی وانت
+      content: `# تنظیمات ربات تلگرام پیام ناشناس نورست | NEVEREST
 BOT_TOKEN=123456789:AAFgH_YourTelegramBotTokenHere
 SUPERADMIN_ID=${adminIdsString.split(',')[0] || '123456789'}
 ADMIN_IDS=${adminIdsString}
@@ -227,7 +227,7 @@ CMD ["node", "bot.js"]`,
     'README.md': {
       label: 'README.md (راهنمای نصب)',
       lang: 'markdown',
-      content: `# راهنمای راه‌اندازی سریع ربات تلگرام وانت (@vanetedu)
+      content: `# راهنمای راه‌اندازی سریع ربات تلگرام نورست (@vanetedu)
 
 ۱. کدهای ربات را از همین صفحه با دکمه "دانلود ZIP" دریافت کنید.
 ۲. وارد پوشه پروژه شوید:
@@ -283,7 +283,7 @@ CMD ["node", "bot.js"]`,
       <div className="bg-gradient-to-r from-slate-900 to-slate-850 border border-slate-800 rounded-3xl p-6 shadow-xl">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="p-3 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-amber-400">
+            <div className="p-3 rounded-2xl bg-blue-500/10 border border-blue-500/20 text-blue-400">
               <FolderArchive className="w-6 h-6" />
             </div>
             <div>
@@ -302,7 +302,7 @@ CMD ["node", "bot.js"]`,
           <button
             onClick={handleDownloadZip}
             disabled={isZipping}
-            className="flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-sm shadow-lg shadow-amber-500/20 transition-all active:scale-95 cursor-pointer"
+            className="flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-blue-500 hover:bg-blue-400 text-slate-950 font-black text-sm shadow-lg shadow-blue-500/20 transition-all active:scale-95 cursor-pointer"
           >
             <Download className="w-4 h-4" />
             <span>{isZipping ? 'در حال فشرده‌سازی...' : 'دانلود کل پکیج سورس‌کد (ZIP)'}</span>
@@ -323,7 +323,7 @@ CMD ["node", "bot.js"]`,
               onClick={() => setSelectedFile(fileName)}
               className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-mono transition-all ${
                 selectedFile === fileName
-                  ? 'bg-amber-500 text-slate-950 font-bold shadow'
+                  ? 'bg-blue-500 text-slate-950 font-bold shadow'
                   : 'text-slate-300 hover:bg-slate-800 hover:text-white'
               }`}
             >
@@ -342,7 +342,7 @@ CMD ["node", "bot.js"]`,
           <div className="bg-slate-950 px-4 py-3 border-b border-slate-800 flex items-center justify-between">
             <div className="flex items-center gap-2">
               <span className="w-3 h-3 rounded-full bg-rose-500 inline-block"></span>
-              <span className="w-3 h-3 rounded-full bg-amber-500 inline-block"></span>
+              <span className="w-3 h-3 rounded-full bg-blue-500 inline-block"></span>
               <span className="w-3 h-3 rounded-full bg-emerald-500 inline-block"></span>
               <span className="font-mono text-xs text-slate-300 mr-2 font-bold">{selectedFile}</span>
             </div>
@@ -368,7 +368,7 @@ CMD ["node", "bot.js"]`,
       {/* Deployment Guides Tabs */}
       <div className="bg-slate-900 border border-slate-800 rounded-3xl p-6 shadow-xl space-y-4">
         <h3 className="font-bold text-sm text-white flex items-center gap-2 pb-2 border-b border-slate-800">
-          <Terminal className="w-4 h-4 text-amber-400" />
+          <Terminal className="w-4 h-4 text-blue-400" />
           <span>دستورات سریع برای راه‌اندازی ربات روی سرور</span>
         </h3>
 
@@ -376,7 +376,7 @@ CMD ["node", "bot.js"]`,
           <button
             onClick={() => setDeployTab('vps')}
             className={`px-3 py-1.5 rounded-xl text-xs font-medium transition-all ${
-              deployTab === 'vps' ? 'bg-amber-500 text-slate-950 font-bold' : 'bg-slate-800 text-slate-300'
+              deployTab === 'vps' ? 'bg-blue-500 text-slate-950 font-bold' : 'bg-slate-800 text-slate-300'
             }`}
           >
             لینوکس / VPS (سرور مجازی)
@@ -384,7 +384,7 @@ CMD ["node", "bot.js"]`,
           <button
             onClick={() => setDeployTab('pm2')}
             className={`px-3 py-1.5 rounded-xl text-xs font-medium transition-all ${
-              deployTab === 'pm2' ? 'bg-amber-500 text-slate-950 font-bold' : 'bg-slate-800 text-slate-300'
+              deployTab === 'pm2' ? 'bg-blue-500 text-slate-950 font-bold' : 'bg-slate-800 text-slate-300'
             }`}
           >
             اجرا در پس‌زمینه با PM2
@@ -392,7 +392,7 @@ CMD ["node", "bot.js"]`,
           <button
             onClick={() => setDeployTab('docker')}
             className={`px-3 py-1.5 rounded-xl text-xs font-medium transition-all ${
-              deployTab === 'docker' ? 'bg-amber-500 text-slate-950 font-bold' : 'bg-slate-800 text-slate-300'
+              deployTab === 'docker' ? 'bg-blue-500 text-slate-950 font-bold' : 'bg-slate-800 text-slate-300'
             }`}
           >
             استقرار با Docker
@@ -400,14 +400,14 @@ CMD ["node", "bot.js"]`,
           <button
             onClick={() => setDeployTab('free')}
             className={`px-3 py-1.5 rounded-xl text-xs font-medium transition-all ${
-              deployTab === 'free' ? 'bg-amber-500 text-slate-950 font-bold' : 'bg-slate-800 text-slate-300'
+              deployTab === 'free' ? 'bg-blue-500 text-slate-950 font-bold' : 'bg-slate-800 text-slate-300'
             }`}
           >
             هاست‌های رایگان ابری (Render / Railway)
           </button>
         </div>
 
-        <div className="bg-slate-950 border border-slate-800 rounded-2xl p-4 font-mono text-xs text-amber-300/90 dir-ltr text-left space-y-2 select-all">
+        <div className="bg-slate-950 border border-slate-800 rounded-2xl p-4 font-mono text-xs text-blue-300/90 dir-ltr text-left space-y-2 select-all">
           {deployTab === 'vps' && (
             <>
               <p className="text-slate-500"># ۱. نصب Node.js (اگر نصب نیست):</p>
