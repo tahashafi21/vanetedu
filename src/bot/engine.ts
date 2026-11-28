@@ -69,7 +69,7 @@ export const DEFAULT_CONFIG: BotConfig = {
   requireChannelJoin: true,
   rateLimitMessagesPerMinute: 4,
   replyPrefix: '📩 پاسخ از طرف تیم پشتیبانی نورست | NEVEREST:',
-  welcomeMessage: `سلام به ربات پیام ناشناس رسمی نورست | NEVEREST خوش آمدید! 🚗✨
+  welcomeMessage: `سلام به ربات پیام ناشناس رسمی نورست | NEVEREST خوش آمدید! ✨
 
 اینجا می‌تونید کاملاً ناشناس سوالات درسی، انتقادات، پیشنهادات یا مشکلات خود را برای تیم اساتید و پشتیبانی نورست بفرستید.
 
