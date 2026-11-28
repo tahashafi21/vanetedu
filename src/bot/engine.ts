@@ -1,5 +1,5 @@
 /**
- * Vanet Educational Group - Anonymous Telegram Bot Core Engine
+ * Neverest - Anonymous Telegram Bot Core Engine
  * Logic for routing, anti-spam, multi-admin assignment, and state management.
  */
 
@@ -62,16 +62,16 @@ export interface BotConfig {
 }
 
 export const DEFAULT_CONFIG: BotConfig = {
-  botName: 'ربات ناشناس گروه آموزشی وانت',
+  botName: 'ربات ناشناس نورست | NEVEREST',
   botUsername: 'vanet_anon_bot',
   channelUsername: 'vanetedu',
   channelUrl: 'https://t.me/vanetedu',
   requireChannelJoin: true,
   rateLimitMessagesPerMinute: 4,
-  replyPrefix: '📩 پاسخ از طرف تیم پشتیبانی گروه آموزشی وانت:',
-  welcomeMessage: `سلام به ربات پیام ناشناس رسمی گروه آموزشی وانت خوش آمدید! 🚗✨
+  replyPrefix: '📩 پاسخ از طرف تیم پشتیبانی نورست | NEVEREST:',
+  welcomeMessage: `سلام به ربات پیام ناشناس رسمی نورست | NEVEREST خوش آمدید! 🚗✨
 
-اینجا می‌تونید کاملاً ناشناس سوالات درسی، انتقادات، پیشنهادات یا مشکلات خود را برای تیم اساتید و پشتیبانی وانت بفرستید.
+اینجا می‌تونید کاملاً ناشناس سوالات درسی، انتقادات، پیشنهادات یا مشکلات خود را برای تیم اساتید و پشتیبانی نورست بفرستید.
 
 همچنین می‌توانید لینک اختصاصی ناشناس خود را بسازید و با دوستانتان به اشتراک بگذارید!`,
   allowMedia: true,
@@ -198,5 +198,5 @@ export class MultiAdminCoordinator {
 
 // Format message for student recipient
 export function formatStudentReceivedReply(config: BotConfig, replyContent: string): string {
-  return `${config.replyPrefix}\n\n${replyContent}\n\n━━━━━━━━━━━━━━━\nکانال آموزشی وانت: @${config.channelUsername}`;
+  return `${config.replyPrefix}\n\n${replyContent}\n\n━━━━━━━━━━━━━━━\nکانال آموزشی نورست: @${config.channelUsername}`;
 }
