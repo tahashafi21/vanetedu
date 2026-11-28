@@ -28,12 +28,12 @@ export const StatsOverview: React.FC<StatsOverviewProps> = ({ students, admins, 
       {/* Header */}
       <div className="bg-gradient-to-r from-slate-900 to-slate-850 border border-slate-800 rounded-3xl p-6 shadow-xl">
         <div className="flex items-center gap-3">
-          <div className="p-3 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-amber-400">
+          <div className="p-3 rounded-2xl bg-blue-500/10 border border-blue-500/20 text-blue-400">
             <Cpu className="w-6 h-6" />
           </div>
           <div>
             <h2 className="text-lg font-bold text-white flex items-center gap-2">
-              <span>آمار و مصرف بهینه منابع ربات وانت</span>
+              <span>آمار و مصرف بهینه منابع ربات نورست</span>
               <span className="text-xs px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
                 Ultra Low-Resource Architecture
               </span>
@@ -66,13 +66,13 @@ export const StatsOverview: React.FC<StatsOverviewProps> = ({ students, admins, 
         <div className="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-2 shadow-lg">
           <div className="flex items-center justify-between">
             <span className="text-xs text-slate-400 font-medium">دانشجویان و کاربران</span>
-            <div className="p-1.5 rounded-lg bg-amber-500/10 text-amber-400">
+            <div className="p-1.5 rounded-lg bg-blue-500/10 text-blue-400">
               <Users className="w-4 h-4" />
             </div>
           </div>
           <div className="flex items-baseline gap-2">
             <span className="text-2xl font-black text-white">{students.length * 34 + 18}</span>
-            <span className="text-[11px] text-amber-400 font-normal">عضو فعال ربات</span>
+            <span className="text-[11px] text-blue-400 font-normal">عضو فعال ربات</span>
           </div>
           <div className="text-[11px] text-slate-500">کانال متصل: @vanetedu</div>
         </div>
@@ -120,7 +120,7 @@ export const StatsOverview: React.FC<StatsOverviewProps> = ({ students, admins, 
           <div className="space-y-4">
             <div className="space-y-1.5">
               <div className="flex justify-between text-xs">
-                <span className="text-emerald-400 font-bold">ربات پیام ناشناس وانت (Node.js اختصاصی):</span>
+                <span className="text-emerald-400 font-bold">ربات پیام ناشناس نورست (Node.js اختصاصی):</span>
                 <span className="font-mono text-emerald-400">~۱۸ MB RAM</span>
               </div>
               <div className="w-full bg-slate-950 rounded-full h-2.5 overflow-hidden">
@@ -150,7 +150,7 @@ export const StatsOverview: React.FC<StatsOverviewProps> = ({ students, admins, 
           </div>
 
           <div className="bg-slate-950/70 rounded-2xl p-3.5 text-xs text-slate-300 space-y-2 border border-slate-800">
-            <span className="font-bold text-amber-400 block">چرا مصرف منابع این ربات فوق‌العاده کم است؟</span>
+            <span className="font-bold text-blue-400 block">چرا مصرف منابع این ربات فوق‌العاده کم است؟</span>
             <ul className="list-disc list-inside space-y-1 text-slate-400 text-[11px] leading-relaxed">
               <li>استفاده از سیستم ذخیره‌سازی بافرشده (Debounced Atomic Flush) بدون بار روی دیسک.</li>
               <li>پاکسازی خودکار کش‌های قدیمی در حافظه موقت (Sliding Window Garbage Collection).</li>
@@ -163,7 +163,7 @@ export const StatsOverview: React.FC<StatsOverviewProps> = ({ students, admins, 
         {/* Feature Checkpoints from Reference Bots (6 Cols) */}
         <div className="lg:col-span-6 bg-slate-900 border border-slate-800 rounded-3xl p-6 shadow-xl space-y-4">
           <h3 className="font-bold text-sm text-white flex items-center gap-2 pb-2 border-b border-slate-800">
-            <Award className="w-4 h-4 text-amber-400" />
+            <Award className="w-4 h-4 text-blue-400" />
             <span>ویژگی‌های پیاده‌سازی شده طبق نمونه‌های مطرح گیت‌هاب</span>
           </h3>
 
@@ -181,7 +181,7 @@ export const StatsOverview: React.FC<StatsOverviewProps> = ({ students, admins, 
             <div className="flex items-start gap-2.5 p-2 rounded-xl bg-slate-950 border border-slate-850">
               <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
               <div>
-                <strong className="text-white">جوین اجباری در کانال وانت (@vanetedu):</strong>
+                <strong className="text-white">جوین اجباری در کانال نورست (@vanetedu):</strong>
                 <p className="text-[11px] text-slate-400 mt-0.5">
                   بررسی عضویت خودکار دانشجو در کانال تلگرام قبل از اجازه ارسال پیام ناشناس با دکمه بررسی آنی.
                 </p>
