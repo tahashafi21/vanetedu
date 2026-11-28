@@ -118,7 +118,7 @@ export const TelegramSimulator: React.FC<TelegramSimulatorProps> = ({
       <div className="bg-gradient-to-r from-slate-900 via-slate-850 to-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xl">
         <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-400">
+            <div className="p-2.5 rounded-xl bg-blue-500/10 border border-blue-500/20 text-blue-400">
               <Sparkles className="w-6 h-6" />
             </div>
             <div>
@@ -129,7 +129,7 @@ export const TelegramSimulator: React.FC<TelegramSimulatorProps> = ({
                 </span>
               </h2>
               <p className="text-xs sm:text-sm text-slate-400 mt-0.5">
-                عملکرد پیام ناشناس بین دانشجو و چند ادمین گروه آموزشی وانت را به‌صورت واقعی امتحان کنید.
+                عملکرد پیام ناشناس بین دانشجو و چند ادمین نورست | NEVEREST را به‌صورت واقعی امتحان کنید.
               </p>
             </div>
           </div>
@@ -176,12 +176,12 @@ export const TelegramSimulator: React.FC<TelegramSimulatorProps> = ({
           {/* Telegram Phone Header */}
           <div className="bg-slate-950 px-4 py-3 border-b border-slate-800 flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-amber-500 to-amber-600 flex items-center justify-center font-bold text-slate-950 text-sm shadow">
+              <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-blue-500 to-blue-600 flex items-center justify-center font-bold text-slate-950 text-sm shadow">
                 🚗
               </div>
               <div>
                 <div className="flex items-center gap-1.5">
-                  <h3 className="font-bold text-sm text-white">ربات پیام ناشناس وانت</h3>
+                  <h3 className="font-bold text-sm text-white">ربات پیام ناشناس نورست</h3>
                   <span className="text-[10px] bg-blue-500/20 text-blue-400 px-1 rounded font-mono">bot</span>
                 </div>
                 <p className="text-[11px] text-slate-400">@vanet_anon_bot</p>
@@ -194,7 +194,7 @@ export const TelegramSimulator: React.FC<TelegramSimulatorProps> = ({
               <select
                 value={selectedStudentId}
                 onChange={(e) => setSelectedStudentId(Number(e.target.value))}
-                className="bg-transparent text-xs text-amber-400 font-medium focus:outline-none cursor-pointer"
+                className="bg-transparent text-xs text-blue-400 font-medium focus:outline-none cursor-pointer"
               >
                 {students.map((st) => (
                   <option key={st.id} value={st.id} className="bg-slate-900 text-white">
@@ -209,34 +209,34 @@ export const TelegramSimulator: React.FC<TelegramSimulatorProps> = ({
           <div className="flex-1 overflow-y-auto p-4 space-y-3 bg-[radial-gradient(#1e293b_1px,transparent_1px)] [background-size:16px_16px] bg-slate-950/70">
             {/* Bot Welcome Banner */}
             <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-3.5 text-xs text-slate-300 space-y-2 max-w-[90%] shadow-md">
-              <div className="flex items-center gap-2 font-bold text-amber-400">
+              <div className="flex items-center gap-2 font-bold text-blue-400">
                 <span>🚗</span>
-                <span>گروه آموزشی وانت (@vanetedu)</span>
+                <span>نورست | NEVEREST (@vanetedu)</span>
               </div>
               <p className="leading-relaxed whitespace-pre-line text-[12px]">
                 {config.welcomeMessage}
               </p>
               <div className="text-[10px] text-slate-500 text-left pt-1 font-mono">
-                کد ناشناس شما: <span className="text-amber-400 font-bold">{currentStudent.personalCode}</span>
+                کد ناشناس شما: <span className="text-blue-400 font-bold">{currentStudent.personalCode}</span>
               </div>
             </div>
 
             {/* Channel Force-Join Check Message if not joined */}
             {!currentStudent.joinedChannel && (
-              <div className="bg-amber-950/50 border border-amber-600/40 rounded-2xl p-3 text-xs text-amber-200 space-y-2.5 max-w-[92%] shadow-md animate-pulse">
-                <div className="flex items-center gap-1.5 font-bold text-amber-400">
+              <div className="bg-blue-950/50 border border-blue-600/40 rounded-2xl p-3 text-xs text-blue-200 space-y-2.5 max-w-[92%] shadow-md animate-pulse">
+                <div className="flex items-center gap-1.5 font-bold text-blue-400">
                   <AlertCircle className="w-4 h-4" />
-                  <span>عضویت اجباری در کانال وانت</span>
+                  <span>عضویت اجباری در کانال نورست</span>
                 </div>
-                <p className="text-[11px] leading-relaxed text-amber-100">
-                  دانشجوی گرامی، برای ارسال پیام ناشناس و ارتباط با اساتید وانت، ابتدا باید در کانال تلگرام ما عضو شوید:
+                <p className="text-[11px] leading-relaxed text-blue-100">
+                  دانشجوی گرامی، برای ارسال پیام ناشناس و ارتباط با اساتید نورست، ابتدا باید در کانال تلگرام ما عضو شوید:
                 </p>
                 <div className="flex flex-col gap-1.5 pt-1">
                   <a
                     href="https://t.me/vanetedu"
                     target="_blank"
                     rel="noreferrer"
-                    className="flex items-center justify-center gap-1 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold py-1.5 rounded-lg text-xs transition-colors"
+                    className="flex items-center justify-center gap-1 bg-blue-500 hover:bg-blue-400 text-slate-950 font-bold py-1.5 rounded-lg text-xs transition-colors"
                   >
                     <span>📢 ورود به کانال @vanetedu</span>
                     <ExternalLink className="w-3 h-3" />
@@ -259,11 +259,11 @@ export const TelegramSimulator: React.FC<TelegramSimulatorProps> = ({
                 <div key={msg.id} className="space-y-2">
                   {/* Sent Message Bubble (User to Bot) */}
                   <div className="flex justify-start">
-                    <div className="max-w-[85%] bg-amber-600/20 border border-amber-500/30 text-slate-100 rounded-2xl rounded-tr-sm px-3.5 py-2.5 shadow text-xs space-y-1">
-                      <div className="flex items-center justify-between gap-3 text-[10px] text-amber-400/80 pb-1 border-b border-amber-500/10">
-                        <span>ارسال به وانت 🔒</span>
+                    <div className="max-w-[85%] bg-blue-600/20 border border-blue-500/30 text-slate-100 rounded-2xl rounded-tr-sm px-3.5 py-2.5 shadow text-xs space-y-1">
+                      <div className="flex items-center justify-between gap-3 text-[10px] text-blue-400/80 pb-1 border-b border-blue-500/10">
+                        <span>ارسال به نورست 🔒</span>
                         {msg.category && (
-                          <span className="px-1.5 py-0.2 rounded bg-amber-500/20 text-[9px]">
+                          <span className="px-1.5 py-0.2 rounded bg-blue-500/20 text-[9px]">
                             {msg.category === 'academic'
                               ? '📚 سوال درسی'
                               : msg.category === 'consulting'
@@ -286,7 +286,7 @@ export const TelegramSimulator: React.FC<TelegramSimulatorProps> = ({
                       <div className="max-w-[85%] bg-slate-800 border border-slate-700 text-slate-100 rounded-2xl rounded-tl-sm px-3.5 py-2.5 shadow-md text-xs space-y-1.5">
                         <div className="flex items-center gap-1.5 text-emerald-400 font-bold text-[11px] pb-1 border-b border-slate-700">
                           <span>🚗</span>
-                          <span>پاسخ تیم پشتیبانی وانت</span>
+                          <span>پاسخ تیم پشتیبانی نورست</span>
                         </div>
                         <p className="text-[13px] leading-relaxed break-words whitespace-pre-line text-slate-100">
                           {reply.content}
@@ -315,7 +315,7 @@ export const TelegramSimulator: React.FC<TelegramSimulatorProps> = ({
                       }
                       setStudentChatMode('composing');
                     }}
-                    className="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs transition-all shadow active:scale-95"
+                    className="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-blue-500 hover:bg-blue-400 text-slate-950 font-bold text-xs transition-all shadow active:scale-95"
                   >
                     <span>✍️ ارسال پیام ناشناس</span>
                   </button>
@@ -339,7 +339,7 @@ export const TelegramSimulator: React.FC<TelegramSimulatorProps> = ({
                     <ExternalLink className="w-2.5 h-2.5" />
                   </a>
                   <button
-                    onClick={() => alert('کلیه پیام‌های شما کاملاً بدون نام و بدون شماره به اساتید گروه آموزشی وانت تحویل داده می‌شود.')}
+                    onClick={() => alert('کلیه پیام‌های شما کاملاً بدون نام و بدون شماره به اساتید نورست | NEVEREST تحویل داده می‌شود.')}
                     className="py-1.5 rounded-lg bg-slate-900 text-slate-400 hover:text-white border border-slate-800 transition-colors"
                   >
                     📞 راهنمای حریم خصوصی
@@ -350,7 +350,7 @@ export const TelegramSimulator: React.FC<TelegramSimulatorProps> = ({
               /* Composing anonymous message mode */
               <div className="space-y-2">
                 <div className="flex items-center justify-between text-xs text-slate-400 pb-1">
-                  <span className="text-amber-400 font-medium">در حال نگارش پیام ناشناس به وانت...</span>
+                  <span className="text-blue-400 font-medium">در حال نگارش پیام ناشناس به نورست...</span>
                   <button
                     onClick={() => setStudentChatMode('menu')}
                     className="text-slate-500 hover:text-rose-400 text-[11px]"
@@ -366,7 +366,7 @@ export const TelegramSimulator: React.FC<TelegramSimulatorProps> = ({
                     onClick={() => setStudentCategory('academic')}
                     className={`px-2 py-0.5 rounded text-[11px] whitespace-nowrap transition-colors ${
                       studentCategory === 'academic'
-                        ? 'bg-amber-500 text-slate-950 font-bold'
+                        ? 'bg-blue-500 text-slate-950 font-bold'
                         : 'bg-slate-800 text-slate-400'
                     }`}
                   >
@@ -377,7 +377,7 @@ export const TelegramSimulator: React.FC<TelegramSimulatorProps> = ({
                     onClick={() => setStudentCategory('consulting')}
                     className={`px-2 py-0.5 rounded text-[11px] whitespace-nowrap transition-colors ${
                       studentCategory === 'consulting'
-                        ? 'bg-amber-500 text-slate-950 font-bold'
+                        ? 'bg-blue-500 text-slate-950 font-bold'
                         : 'bg-slate-800 text-slate-400'
                     }`}
                   >
@@ -388,7 +388,7 @@ export const TelegramSimulator: React.FC<TelegramSimulatorProps> = ({
                     onClick={() => setStudentCategory('feedback')}
                     className={`px-2 py-0.5 rounded text-[11px] whitespace-nowrap transition-colors ${
                       studentCategory === 'feedback'
-                        ? 'bg-amber-500 text-slate-950 font-bold'
+                        ? 'bg-blue-500 text-slate-950 font-bold'
                         : 'bg-slate-800 text-slate-400'
                     }`}
                   >
@@ -403,13 +403,13 @@ export const TelegramSimulator: React.FC<TelegramSimulatorProps> = ({
                     value={studentInput}
                     onChange={(e) => setStudentInput(e.target.value)}
                     placeholder="پیام یا سوال خود را بنویسید..."
-                    className="flex-1 bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-500"
+                    className="flex-1 bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-blue-500"
                     autoFocus
                   />
                   <button
                     type="button"
                     onClick={handleSendMockVoice}
-                    className="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-amber-400 transition-colors"
+                    className="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-blue-400 transition-colors"
                     title="ارسال ویس صوتی ناشناس"
                   >
                     <Mic className="w-4 h-4" />
@@ -417,7 +417,7 @@ export const TelegramSimulator: React.FC<TelegramSimulatorProps> = ({
                   <button
                     type="submit"
                     disabled={!studentInput.trim()}
-                    className="p-2 rounded-xl bg-amber-500 disabled:opacity-40 text-slate-950 font-bold transition-transform active:scale-90"
+                    className="p-2 rounded-xl bg-blue-500 disabled:opacity-40 text-slate-950 font-bold transition-transform active:scale-90"
                   >
                     <Send className="w-4 h-4 rotate-180" />
                   </button>
@@ -443,7 +443,7 @@ export const TelegramSimulator: React.FC<TelegramSimulatorProps> = ({
               <div>
                 <div className="flex items-center gap-2">
                   <h3 className="font-bold text-sm text-white">{currentAdmin.name}</h3>
-                  <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30">
+                  <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-blue-500/20 text-blue-300 border border-blue-500/30">
                     {currentAdmin.role === 'superadmin' ? 'سوپرادمین' : 'پشتیبان'}
                   </span>
                 </div>
@@ -460,7 +460,7 @@ export const TelegramSimulator: React.FC<TelegramSimulatorProps> = ({
                   setSelectedAdminId(Number(e.target.value));
                   setReplyingMessageId(null);
                 }}
-                className="bg-transparent text-xs text-amber-400 font-medium focus:outline-none cursor-pointer"
+                className="bg-transparent text-xs text-blue-400 font-medium focus:outline-none cursor-pointer"
               >
                 {admins.map((adm) => (
                   <option key={adm.id} value={adm.id} className="bg-slate-900 text-white">
@@ -478,7 +478,7 @@ export const TelegramSimulator: React.FC<TelegramSimulatorProps> = ({
               <button
                 onClick={() => setAdminFilter('all')}
                 className={`px-2.5 py-1 rounded-lg transition-colors ${
-                  adminFilter === 'all' ? 'bg-amber-500 text-slate-950 font-bold' : 'text-slate-400 hover:text-white'
+                  adminFilter === 'all' ? 'bg-blue-500 text-slate-950 font-bold' : 'text-slate-400 hover:text-white'
                 }`}
               >
                 همه ({messages.length})
@@ -487,7 +487,7 @@ export const TelegramSimulator: React.FC<TelegramSimulatorProps> = ({
                 onClick={() => setAdminFilter('pending')}
                 className={`px-2.5 py-1 rounded-lg transition-colors ${
                   adminFilter === 'pending'
-                    ? 'bg-amber-500 text-slate-950 font-bold'
+                    ? 'bg-blue-500 text-slate-950 font-bold'
                     : 'text-slate-400 hover:text-white'
                 }`}
               >
@@ -497,7 +497,7 @@ export const TelegramSimulator: React.FC<TelegramSimulatorProps> = ({
                 onClick={() => setAdminFilter('answered')}
                 className={`px-2.5 py-1 rounded-lg transition-colors ${
                   adminFilter === 'answered'
-                    ? 'bg-amber-500 text-slate-950 font-bold'
+                    ? 'bg-blue-500 text-slate-950 font-bold'
                     : 'text-slate-400 hover:text-white'
                 }`}
               >
@@ -534,14 +534,14 @@ export const TelegramSimulator: React.FC<TelegramSimulatorProps> = ({
                         : isClaimedByOther
                         ? 'bg-rose-950/20 border-rose-800/40'
                         : isClaimedByMe
-                        ? 'bg-amber-950/20 border-amber-600/50'
+                        ? 'bg-blue-950/20 border-blue-600/50'
                         : 'bg-slate-900 border-slate-800 hover:border-slate-700'
                     }`}
                   >
                     {/* Header info */}
                     <div className="flex items-center justify-between gap-2 pb-2 border-b border-slate-800 text-xs">
                       <div className="flex items-center gap-2">
-                        <span className="font-mono font-bold text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/20">
+                        <span className="font-mono font-bold text-blue-400 bg-blue-500/10 px-2 py-0.5 rounded border border-blue-500/20">
                           {msg.senderPersonalCode}
                         </span>
                         <span className="text-[11px] text-slate-400 flex items-center gap-1">
@@ -563,7 +563,7 @@ export const TelegramSimulator: React.FC<TelegramSimulatorProps> = ({
                             <span>در حال پاسخ توسط: {msg.claimedByAdminName}</span>
                           </span>
                         ) : isClaimedByMe ? (
-                          <span className="flex items-center gap-1 text-[11px] text-amber-400 bg-amber-950/60 px-2 py-0.5 rounded-full border border-amber-800/50">
+                          <span className="flex items-center gap-1 text-[11px] text-blue-400 bg-blue-950/60 px-2 py-0.5 rounded-full border border-blue-800/50">
                             <Unlock className="w-3 h-3" />
                             <span>قفل شده برای شما</span>
                           </span>
@@ -586,7 +586,7 @@ export const TelegramSimulator: React.FC<TelegramSimulatorProps> = ({
                     {msg.replies.length > 0 && (
                       <div className="mt-2 pt-2 border-t border-slate-800 space-y-1.5 bg-slate-950/40 p-2.5 rounded-xl">
                         <span className="text-[10px] text-slate-400 block font-medium">
-                          پاسخ‌های ثبت‌شده از طرف تیم وانت:
+                          پاسخ‌های ثبت‌شده از طرف تیم نورست:
                         </span>
                         {msg.replies.map((rep) => (
                           <div key={rep.id} className="text-xs text-emerald-300 bg-emerald-950/30 border border-emerald-900/40 p-2 rounded-lg">
@@ -625,8 +625,8 @@ export const TelegramSimulator: React.FC<TelegramSimulatorProps> = ({
                               rows={3}
                               value={adminReplyInput}
                               onChange={(e) => setAdminReplyInput(e.target.value)}
-                              placeholder={`پاسخ خود را بنویسید (با نام ${currentAdmin.name} و هویت تیم وانت ارسال می‌شود)...`}
-                              className="w-full bg-slate-950 border border-slate-700 rounded-xl p-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-500"
+                              placeholder={`پاسخ خود را بنویسید (با نام ${currentAdmin.name} و هویت تیم نورست ارسال می‌شود)...`}
+                              className="w-full bg-slate-950 border border-slate-700 rounded-xl p-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-blue-500"
                             />
 
                             <div className="flex items-center justify-end gap-2">
@@ -669,7 +669,7 @@ export const TelegramSimulator: React.FC<TelegramSimulatorProps> = ({
                                 className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-all shadow ${
                                   isClaimedByOther
                                     ? 'bg-slate-800 text-slate-500 cursor-not-allowed'
-                                    : 'bg-amber-500 hover:bg-amber-400 text-slate-950'
+                                    : 'bg-blue-500 hover:bg-blue-400 text-slate-950'
                                 }`}
                               >
                                 <Send className="w-3.5 h-3.5 rotate-180" />
@@ -731,7 +731,7 @@ export const TelegramSimulator: React.FC<TelegramSimulatorProps> = ({
             </p>
 
             <div className="bg-slate-950 border border-slate-800 rounded-xl p-3 flex items-center justify-between gap-2">
-              <span className="font-mono text-xs text-amber-400 truncate dir-ltr select-all">
+              <span className="font-mono text-xs text-blue-400 truncate dir-ltr select-all">
                 https://t.me/{config.botUsername}?start=target_{currentStudent.id}
               </span>
               <button
@@ -742,14 +742,14 @@ export const TelegramSimulator: React.FC<TelegramSimulatorProps> = ({
                   setLinkCopied(true);
                   setTimeout(() => setLinkCopied(false), 2000);
                 }}
-                className="p-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold transition-colors"
+                className="p-2 rounded-lg bg-blue-500 hover:bg-blue-400 text-slate-950 font-bold transition-colors"
                 title="کپی لینک"
               >
                 {linkCopied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
               </button>
             </div>
 
-            <div className="bg-amber-500/10 border border-amber-500/20 rounded-xl p-3 text-xs text-amber-300">
+            <div className="bg-blue-500/10 border border-blue-500/20 rounded-xl p-3 text-xs text-blue-300">
               💡 تمام پیام‌های ارسالی دیگران به این لینک، مستقیماً توسط همین ربات برای شما ارسال خواهد شد و هویت فرستنده محرمانه می‌ماند.
             </div>
 
