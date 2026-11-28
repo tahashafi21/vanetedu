@@ -72,18 +72,18 @@ export const AdminManagement: React.FC<AdminManagementProps> = ({
       <div className="bg-gradient-to-r from-slate-900 to-slate-850 border border-slate-800 rounded-3xl p-6 shadow-xl">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="p-3 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-amber-400">
+            <div className="p-3 rounded-2xl bg-blue-500/10 border border-blue-500/20 text-blue-400">
               <Users className="w-6 h-6" />
             </div>
             <div>
               <h2 className="text-lg font-bold text-white flex items-center gap-2">
                 <span>مدیریت تیم ادمین‌ها و پاسخگویی چندنفره</span>
-                <span className="text-xs font-normal px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">
+                <span className="text-xs font-normal px-2 py-0.5 rounded bg-blue-500/20 text-blue-300 border border-blue-500/30">
                   {admins.length} ادمین فعال
                 </span>
               </h2>
               <p className="text-xs sm:text-sm text-slate-400 mt-0.5">
-                کلیه ادمین‌های ثبت‌شده پیام‌های دانشجویان گروه آموزشی وانت را دریافت کرده و می‌توانند به صورت ناشناس پاسخ دهند.
+                کلیه ادمین‌های ثبت‌شده پیام‌های دانشجویان نورست | NEVEREST را دریافت کرده و می‌توانند به صورت ناشناس پاسخ دهند.
               </p>
             </div>
           </div>
@@ -91,7 +91,7 @@ export const AdminManagement: React.FC<AdminManagementProps> = ({
           {/* Quick .env export pill */}
           <div className="flex items-center gap-2 bg-slate-950 border border-slate-800 px-3 py-2 rounded-xl">
             <span className="text-xs text-slate-400">تنظیم در .env:</span>
-            <code className="text-xs font-mono text-amber-400 truncate max-w-[150px]">
+            <code className="text-xs font-mono text-blue-400 truncate max-w-[150px]">
               ADMIN_IDS={adminIdsString}
             </code>
             <button
@@ -114,7 +114,7 @@ export const AdminManagement: React.FC<AdminManagementProps> = ({
         <div className="lg:col-span-7 space-y-4">
           <h3 className="font-bold text-sm text-white flex items-center gap-2">
             <ShieldCheck className="w-4 h-4 text-emerald-400" />
-            <span>لیست اعضای تیم پاسخگویی وانت</span>
+            <span>لیست اعضای تیم پاسخگویی نورست</span>
           </h3>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
@@ -146,11 +146,11 @@ export const AdminManagement: React.FC<AdminManagementProps> = ({
                   <span
                     className={`text-[10px] px-2 py-0.5 rounded-full font-medium border ${
                       adm.role === 'superadmin'
-                        ? 'bg-amber-500/20 text-amber-300 border-amber-500/30'
+                        ? 'bg-blue-500/20 text-blue-300 border-blue-500/30'
                         : 'bg-blue-500/20 text-blue-300 border-blue-500/30'
                     }`}
                   >
-                    {adm.role === 'superadmin' ? 'سوپرادمین 👑' : 'پشتیبان وانت 🛡️'}
+                    {adm.role === 'superadmin' ? 'سوپرادمین 👑' : 'پشتیبان نورست 🛡️'}
                   </span>
                 </div>
 
@@ -158,7 +158,7 @@ export const AdminManagement: React.FC<AdminManagementProps> = ({
                 <div className="bg-slate-950/70 rounded-xl p-2.5 text-xs text-slate-300 space-y-1">
                   <div className="flex justify-between items-center text-[11px]">
                     <span className="text-slate-500">شناسه عددی تلگرام (Chat ID):</span>
-                    <span className="font-mono text-amber-400">{adm.id}</span>
+                    <span className="font-mono text-blue-400">{adm.id}</span>
                   </div>
                   <div className="flex justify-between items-center text-[11px]">
                     <span className="text-slate-500">پاسخ‌های داده شده:</span>
@@ -181,7 +181,7 @@ export const AdminManagement: React.FC<AdminManagementProps> = ({
           </div>
 
           <div className="bg-slate-900/60 border border-slate-800 rounded-2xl p-4 text-xs text-slate-400 flex items-start gap-3">
-            <Info className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
+            <Info className="w-5 h-5 text-blue-400 shrink-0 mt-0.5" />
             <p className="leading-relaxed">
               <strong>نحوه کارکرد چند ادمینی:</strong> وقتی یک دانشجو در ربات پیام ناشناس می‌فرستد، پیام همزمان به چت خصوصی تمام ادمین‌های بالا ارسال می‌شود. به محض اینکه یکی از اساتید یا پشتیبان‌ها روی پیام پاسخ می‌دهد، وضعیت آن در دیتابیس ثبت شده و به بقیه ادمین‌ها پیام «پاسخ داده شد» ارسال می‌گردد تا تداخل یا پاسخ تکراری پیش نیاید.
             </p>
@@ -191,8 +191,8 @@ export const AdminManagement: React.FC<AdminManagementProps> = ({
         {/* Add New Admin Form (Right 5 Cols) */}
         <div className="lg:col-span-5 bg-slate-900 border border-slate-800 rounded-3xl p-5 shadow-xl space-y-4">
           <div className="flex items-center gap-2 pb-3 border-b border-slate-800">
-            <UserPlus className="w-5 h-5 text-amber-400" />
-            <h3 className="font-bold text-sm text-white">افزودن ادمین جدید به ربات وانت</h3>
+            <UserPlus className="w-5 h-5 text-blue-400" />
+            <h3 className="font-bold text-sm text-white">افزودن ادمین جدید به ربات نورست</h3>
           </div>
 
           <form onSubmit={handleAdd} className="space-y-3.5">
@@ -205,7 +205,7 @@ export const AdminManagement: React.FC<AdminManagementProps> = ({
                 value={newAdminName}
                 onChange={(e) => setNewAdminName(e.target.value)}
                 placeholder="مثال: مهندس حسینی (مدرس پایتون)"
-                className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-500"
+                className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-blue-500"
                 required
               />
             </div>
@@ -219,7 +219,7 @@ export const AdminManagement: React.FC<AdminManagementProps> = ({
                 value={newAdminId}
                 onChange={(e) => setNewAdminId(e.target.value)}
                 placeholder="مثال: 583920194 (از ربات userinfobot@)"
-                className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-500 font-mono"
+                className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 font-mono"
                 required
               />
               <span className="text-[10px] text-slate-500 mt-1 block">
@@ -236,7 +236,7 @@ export const AdminManagement: React.FC<AdminManagementProps> = ({
                 value={newAdminUsername}
                 onChange={(e) => setNewAdminUsername(e.target.value)}
                 placeholder="مثال: vanet_hosseini"
-                className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-500"
+                className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-blue-500"
               />
             </div>
 
@@ -247,16 +247,16 @@ export const AdminManagement: React.FC<AdminManagementProps> = ({
               <select
                 value={newAdminRole}
                 onChange={(e) => setNewAdminRole(e.target.value as any)}
-                className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-500 cursor-pointer"
+                className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-blue-500 cursor-pointer"
               >
-                <option value="support">پشتیبان وانت (پاسخگویی به پیام‌ها)</option>
+                <option value="support">پشتیبان نورست (پاسخگویی به پیام‌ها)</option>
                 <option value="superadmin">سوپرادمین (پاسخگویی + پیام همگانی + مدیریت)</option>
               </select>
             </div>
 
             <button
               type="submit"
-              className="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs transition-all shadow-md active:scale-95 flex items-center justify-center gap-1.5 mt-2"
+              className="w-full py-2.5 rounded-xl bg-blue-500 hover:bg-blue-400 text-slate-950 font-bold text-xs transition-all shadow-md active:scale-95 flex items-center justify-center gap-1.5 mt-2"
             >
               <UserPlus className="w-4 h-4" />
               <span>ثبت و فعال‌سازی دسترسی ادمین</span>
