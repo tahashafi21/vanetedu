@@ -97,8 +97,8 @@ test('MultiAdminCoordinator prevents duplicate responses via claim locks', () =>
 });
 
 test('formatStudentReceivedReply formats with branding and channel', () => {
-  const formatted = formatStudentReceivedReply(DEFAULT_CONFIG, 'تست پاسخ وانت');
-  assert.ok(formatted.includes('گروه آموزشی وانت'));
+  const formatted = formatStudentReceivedReply(DEFAULT_CONFIG, 'تست پاسخ نورست');
+  assert.ok(formatted.includes('نورست | NEVEREST'));
   assert.ok(formatted.includes('@vanetedu'));
-  assert.ok(formatted.includes('تست پاسخ وانت'));
+  assert.ok(formatted.includes('تست پاسخ نورست'));
 });
