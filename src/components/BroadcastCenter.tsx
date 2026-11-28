@@ -9,7 +9,7 @@ interface BroadcastCenterProps {
 
 export const BroadcastCenter: React.FC<BroadcastCenterProps> = ({ config, totalUsersCount }) => {
   const [broadcastText, setBroadcastText] = useState(
-    'سلام به همه همراهان و دانشجویان عزیز گروه آموزشی وانت! 🚗🎉\n' +
+    'سلام به همه همراهان و دانشجویان عزیز نورست | NEVEREST! 🚗🎉\n' +
     'ثبت‌نام دوره جدید با تخفیف ویژه دانشجویی آغاز شد.\n' +
     'برای دریافت سرفصل‌ها و مشاوره رایگان می‌توانید همینجا پیام ناشناس بفرستید یا وارد کانال @vanetedu شوید.'
   );
@@ -40,7 +40,7 @@ export const BroadcastCenter: React.FC<BroadcastCenterProps> = ({ config, totalU
     <div className="space-y-6">
       <div className="bg-gradient-to-r from-slate-900 to-slate-850 border border-slate-800 rounded-3xl p-6 shadow-xl">
         <div className="flex items-center gap-3">
-          <div className="p-3 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-amber-400">
+          <div className="p-3 rounded-2xl bg-blue-500/10 border border-blue-500/20 text-blue-400">
             <Megaphone className="w-6 h-6" />
           </div>
           <div>
@@ -51,7 +51,7 @@ export const BroadcastCenter: React.FC<BroadcastCenterProps> = ({ config, totalU
               </span>
             </h2>
             <p className="text-xs sm:text-sm text-slate-400 mt-0.5">
-              امکان ارسال سریع اطلاعیه‌ها، تخفیف‌های آموزشی و اخبار دوره‌ها به تمامی دانشجویان عضو ربات وانت.
+              امکان ارسال سریع اطلاعیه‌ها، تخفیف‌های آموزشی و اخبار دوره‌ها به تمامی دانشجویان عضو ربات نورست.
             </p>
           </div>
         </div>
@@ -61,7 +61,7 @@ export const BroadcastCenter: React.FC<BroadcastCenterProps> = ({ config, totalU
         {/* Broadcast Form (7 Cols) */}
         <div className="lg:col-span-7 bg-slate-900 border border-slate-800 rounded-3xl p-6 shadow-xl space-y-4">
           <h3 className="font-bold text-sm text-white flex items-center gap-2 pb-2 border-b border-slate-800">
-            <Send className="w-4 h-4 text-amber-400" />
+            <Send className="w-4 h-4 text-blue-400" />
             <span>متن پیام همگانی</span>
           </h3>
 
@@ -70,7 +70,7 @@ export const BroadcastCenter: React.FC<BroadcastCenterProps> = ({ config, totalU
             value={broadcastText}
             onChange={(e) => setBroadcastText(e.target.value)}
             placeholder="متن پیام همگانی خود را اینجا بنویسید..."
-            className="w-full bg-slate-950 border border-slate-800 rounded-2xl p-4 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-500 leading-relaxed"
+            className="w-full bg-slate-950 border border-slate-800 rounded-2xl p-4 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 leading-relaxed"
           />
 
           <div className="flex items-center justify-between text-xs text-slate-400">
@@ -81,13 +81,13 @@ export const BroadcastCenter: React.FC<BroadcastCenterProps> = ({ config, totalU
           {/* Progress bar during send */}
           {isSending && (
             <div className="space-y-1.5 pt-2">
-              <div className="flex justify-between text-xs text-amber-400 font-bold">
+              <div className="flex justify-between text-xs text-blue-400 font-bold">
                 <span>در حال ارسال پیام به اعضا...</span>
                 <span>{sentCount} / {totalUsersCount || 120}</span>
               </div>
               <div className="w-full bg-slate-950 rounded-full h-2.5 overflow-hidden border border-slate-800">
                 <div
-                  className="bg-amber-500 h-2.5 rounded-full transition-all duration-150"
+                  className="bg-blue-500 h-2.5 rounded-full transition-all duration-150"
                   style={{ width: `${(sentCount / (totalUsersCount || 120)) * 100}%` }}
                 />
               </div>
@@ -105,7 +105,7 @@ export const BroadcastCenter: React.FC<BroadcastCenterProps> = ({ config, totalU
             <button
               onClick={handleSimulateBroadcast}
               disabled={isSending || !broadcastText.trim()}
-              className="flex-1 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 disabled:opacity-50 text-slate-950 font-bold text-xs sm:text-sm transition-all shadow-md active:scale-95 flex items-center justify-center gap-2"
+              className="flex-1 py-3 rounded-xl bg-blue-500 hover:bg-blue-400 disabled:opacity-50 text-slate-950 font-bold text-xs sm:text-sm transition-all shadow-md active:scale-95 flex items-center justify-center gap-2"
             >
               <Send className="w-4 h-4 rotate-180" />
               <span>{isSending ? 'در حال ارسال همگانی...' : 'تست و ارسال پیام همگانی'}</span>
@@ -116,21 +116,21 @@ export const BroadcastCenter: React.FC<BroadcastCenterProps> = ({ config, totalU
         {/* Live Telegram Preview (5 Cols) */}
         <div className="lg:col-span-5 space-y-4">
           <h3 className="font-bold text-sm text-white flex items-center gap-2">
-            <Eye className="w-4 h-4 text-amber-400" />
+            <Eye className="w-4 h-4 text-blue-400" />
             <span>پیش‌نمایش پیام در تلگرام دانشجو</span>
           </h3>
 
           <div className="bg-slate-950 border border-slate-800 rounded-3xl p-4 shadow-xl space-y-3">
             <div className="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-2 text-xs text-slate-100 shadow-md">
-              <div className="flex items-center gap-2 text-amber-400 font-bold pb-1 border-b border-slate-800">
+              <div className="flex items-center gap-2 text-blue-400 font-bold pb-1 border-b border-slate-800">
                 <span>📢</span>
-                <span>اطلاعیه گروه آموزشی وانت:</span>
+                <span>اطلاعیه نورست | NEVEREST:</span>
               </div>
               <p className="whitespace-pre-line leading-relaxed text-[13px] text-slate-200">
                 {broadcastText || 'متن خالی است...'}
               </p>
               <div className="pt-2 text-[10px] text-slate-500 flex items-center justify-between border-t border-slate-800">
-                <span>کانال وانت: @{config.channelUsername}</span>
+                <span>کانال نورست: @{config.channelUsername}</span>
                 <span>همین الان</span>
               </div>
             </div>
@@ -140,8 +140,8 @@ export const BroadcastCenter: React.FC<BroadcastCenterProps> = ({ config, totalU
               <p>
                 کافیست در تلگرام به عنوان سوپرادمین دستور زیر را بفرستید:
               </p>
-              <code className="block bg-slate-950 p-2 rounded-lg text-amber-400 font-mono text-[11px] dir-ltr mt-1 select-all">
-                /bc متن اطلاعیه وانت
+              <code className="block bg-slate-950 p-2 rounded-lg text-blue-400 font-mono text-[11px] dir-ltr mt-1 select-all">
+                /bc متن اطلاعیه نورست
               </code>
             </div>
           </div>
