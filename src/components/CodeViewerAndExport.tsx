@@ -98,7 +98,7 @@ bot.onText(/\\/start(.*)/, async (msg, match) => {
     });
   }
 
-  bot.sendMessage(chatId, \`سلام \${msg.from.first_name}! 🚗✨\\nبه ربات پیام ناشناس نورست | NEVEREST خوش آمدید.\\nبرای ارسال پیام، از دکمه‌های زیر استفاده کنید:\`, {
+  bot.sendMessage(chatId, \`سلام \${msg.from.first_name}! ✨\\nبه ربات پیام ناشناس نورست | NEVEREST خوش آمدید.\\nبرای ارسال پیام، از دکمه‌های زیر استفاده کنید:\`, {
     reply_markup: {
       keyboard: [
         [{ text: '✍️ ارسال پیام ناشناس به نورست' }, { text: '🔗 دریافت لینک ناشناس من' }],
